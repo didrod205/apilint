@@ -1,0 +1,371 @@
+{
+  "tool": "apilint",
+  "version": "0.1.0",
+  "generatedAt": "2026-06-01T04:48:40.185Z",
+  "source": "examples/petstore-bad.yaml",
+  "apiTitle": "Messy API",
+  "apiVersion": null,
+  "openapiVersion": "3.0.3",
+  "score": 85,
+  "grade": "B",
+  "counts": {
+    "error": 7,
+    "warning": 11,
+    "info": 13
+  },
+  "stats": {
+    "paths": 3,
+    "operations": 4,
+    "schemas": 1,
+    "parameters": 0,
+    "tags": 0
+  },
+  "categories": [
+    {
+      "category": "structure",
+      "label": "Document structure",
+      "score": 90,
+      "error": 1,
+      "warning": 0,
+      "info": 0
+    },
+    {
+      "category": "info",
+      "label": "Info & metadata",
+      "score": 82,
+      "error": 1,
+      "warning": 2,
+      "info": 0
+    },
+    {
+      "category": "paths",
+      "label": "Paths",
+      "score": 96,
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    },
+    {
+      "category": "operations",
+      "label": "Operations",
+      "score": 74,
+      "error": 1,
+      "warning": 3,
+      "info": 4
+    },
+    {
+      "category": "parameters",
+      "label": "Parameters",
+      "score": 70,
+      "error": 3,
+      "warning": 0,
+      "info": 0
+    },
+    {
+      "category": "responses",
+      "label": "Responses",
+      "score": 78,
+      "error": 1,
+      "warning": 3,
+      "info": 0
+    },
+    {
+      "category": "schemas",
+      "label": "Schemas",
+      "score": 99,
+      "error": 0,
+      "warning": 0,
+      "info": 1
+    },
+    {
+      "category": "security",
+      "label": "Security",
+      "score": 92,
+      "error": 0,
+      "warning": 1,
+      "info": 4
+    },
+    {
+      "category": "naming",
+      "label": "Naming conventions",
+      "score": 92,
+      "error": 0,
+      "warning": 1,
+      "info": 4
+    }
+  ],
+  "issues": [
+    {
+      "rule": "broken-ref",
+      "severity": "error",
+      "category": "structure",
+      "message": "Broken $ref \"#/components/schemas/MissingSchema\"",
+      "location": "paths./getUserList/.get.responses.200.content.application/json.schema",
+      "detail": "The referenced component does not exist in this document.",
+      "fix": "Fix the pointer or add the missing component."
+    },
+    {
+      "rule": "info-version",
+      "severity": "error",
+      "category": "info",
+      "message": "Missing `info.version`",
+      "location": "info.version",
+      "fix": "Add an API version, e.g. `1.0.0`."
+    },
+    {
+      "rule": "info-description",
+      "severity": "warning",
+      "category": "info",
+      "message": "Missing `info.description`",
+      "location": "info.description",
+      "fix": "Describe what the API does — it shows up in docs."
+    },
+    {
+      "rule": "no-servers",
+      "severity": "warning",
+      "category": "info",
+      "message": "No `servers` defined",
+      "location": "servers",
+      "detail": "Clients won't know the base URL.",
+      "fix": "Add at least one server URL."
+    },
+    {
+      "rule": "operation-operationid",
+      "severity": "warning",
+      "category": "operations",
+      "message": "Operation GET /getUserList/ has no operationId",
+      "location": "paths./getUserList/.get",
+      "detail": "operationId is used by SDK/code generators.",
+      "fix": "Add a unique operationId."
+    },
+    {
+      "rule": "operationid-unique",
+      "severity": "error",
+      "category": "operations",
+      "message": "Duplicate operationId \"FetchProfile\"",
+      "location": "paths./user_profiles/{id}.post",
+      "detail": "Also used by GET /user_profiles/{id}.",
+      "fix": "Make every operationId unique."
+    },
+    {
+      "rule": "operation-summary",
+      "severity": "warning",
+      "category": "operations",
+      "message": "Operation GET /getUserList/ has no summary or description",
+      "location": "paths./getUserList/.get",
+      "fix": "Add a short `summary` (shown in docs navigation)."
+    },
+    {
+      "rule": "operation-summary",
+      "severity": "warning",
+      "category": "operations",
+      "message": "Operation GET /user_profiles/{id} has no summary or description",
+      "location": "paths./user_profiles/{id}.get",
+      "fix": "Add a short `summary` (shown in docs navigation)."
+    },
+    {
+      "rule": "operation-tags",
+      "severity": "info",
+      "category": "operations",
+      "message": "Operation GET /getUserList/ has no tags",
+      "location": "paths./getUserList/.get.tags",
+      "detail": "Tags group endpoints in generated docs.",
+      "fix": "Add at least one tag."
+    },
+    {
+      "rule": "operation-tags",
+      "severity": "info",
+      "category": "operations",
+      "message": "Operation GET /user_profiles/{id} has no tags",
+      "location": "paths./user_profiles/{id}.get.tags",
+      "detail": "Tags group endpoints in generated docs.",
+      "fix": "Add at least one tag."
+    },
+    {
+      "rule": "operation-tags",
+      "severity": "info",
+      "category": "operations",
+      "message": "Operation POST /user_profiles/{id} has no tags",
+      "location": "paths./user_profiles/{id}.post.tags",
+      "detail": "Tags group endpoints in generated docs.",
+      "fix": "Add at least one tag."
+    },
+    {
+      "rule": "operation-tags",
+      "severity": "info",
+      "category": "operations",
+      "message": "Operation DELETE /orders/{orderId} has no tags",
+      "location": "paths./orders/{orderId}.delete.tags",
+      "detail": "Tags group endpoints in generated docs.",
+      "fix": "Add at least one tag."
+    },
+    {
+      "rule": "operation-success-response",
+      "severity": "error",
+      "category": "responses",
+      "message": "Operation POST /user_profiles/{id} has no success (2xx) response",
+      "location": "paths./user_profiles/{id}.post.responses",
+      "fix": "Document a 2xx response (e.g. 200 or 201)."
+    },
+    {
+      "rule": "operation-error-response",
+      "severity": "warning",
+      "category": "responses",
+      "message": "Operation GET /getUserList/ documents no error (4xx/5xx) response",
+      "location": "paths./getUserList/.get.responses",
+      "detail": "Consumers can't handle failures they don't know about.",
+      "fix": "Document at least one error response (e.g. 400, 404, or a default)."
+    },
+    {
+      "rule": "operation-error-response",
+      "severity": "warning",
+      "category": "responses",
+      "message": "Operation GET /user_profiles/{id} documents no error (4xx/5xx) response",
+      "location": "paths./user_profiles/{id}.get.responses",
+      "detail": "Consumers can't handle failures they don't know about.",
+      "fix": "Document at least one error response (e.g. 400, 404, or a default)."
+    },
+    {
+      "rule": "operation-error-response",
+      "severity": "warning",
+      "category": "responses",
+      "message": "Operation DELETE /orders/{orderId} documents no error (4xx/5xx) response",
+      "location": "paths./orders/{orderId}.delete.responses",
+      "detail": "Consumers can't handle failures they don't know about.",
+      "fix": "Document at least one error response (e.g. 400, 404, or a default)."
+    },
+    {
+      "rule": "path-params-defined",
+      "severity": "error",
+      "category": "parameters",
+      "message": "Path parameter \"{id}\" in GET /user_profiles/{id} is not declared",
+      "location": "paths./user_profiles/{id}.get.parameters",
+      "detail": "Every templated path segment needs a matching parameter object.",
+      "fix": "Add a parameter { name: \"id\", in: \"path\", required: true }."
+    },
+    {
+      "rule": "path-params-defined",
+      "severity": "error",
+      "category": "parameters",
+      "message": "Path parameter \"{id}\" in POST /user_profiles/{id} is not declared",
+      "location": "paths./user_profiles/{id}.post.parameters",
+      "detail": "Every templated path segment needs a matching parameter object.",
+      "fix": "Add a parameter { name: \"id\", in: \"path\", required: true }."
+    },
+    {
+      "rule": "path-params-defined",
+      "severity": "error",
+      "category": "parameters",
+      "message": "Path parameter \"{orderId}\" in DELETE /orders/{orderId} is not declared",
+      "location": "paths./orders/{orderId}.delete.parameters",
+      "detail": "Every templated path segment needs a matching parameter object.",
+      "fix": "Add a parameter { name: \"orderId\", in: \"path\", required: true }."
+    },
+    {
+      "rule": "operationid-style",
+      "severity": "info",
+      "category": "naming",
+      "message": "operationId \"FetchProfile\" is not camelCase",
+      "location": "paths./user_profiles/{id}.get.operationId",
+      "fix": "Rename to camelCase (e.g. getUser)."
+    },
+    {
+      "rule": "operationid-style",
+      "severity": "info",
+      "category": "naming",
+      "message": "operationId \"FetchProfile\" is not camelCase",
+      "location": "paths./user_profiles/{id}.post.operationId",
+      "fix": "Rename to camelCase (e.g. getUser)."
+    },
+    {
+      "rule": "no-trailing-slash",
+      "severity": "warning",
+      "category": "paths",
+      "message": "Path \"/getUserList/\" has a trailing slash",
+      "location": "paths./getUserList/",
+      "detail": "Trailing slashes create duplicate, inconsistent endpoints.",
+      "fix": "Use \"/getUserList\"."
+    },
+    {
+      "rule": "path-kebab-case",
+      "severity": "info",
+      "category": "naming",
+      "message": "Path segment \"getUserList\" in \"/getUserList/\" is not kebab-case",
+      "location": "paths./getUserList/",
+      "detail": "Mixed casing/underscores in URLs are inconsistent and error-prone.",
+      "fix": "Use lower kebab-case, e.g. /user-profiles."
+    },
+    {
+      "rule": "path-kebab-case",
+      "severity": "info",
+      "category": "naming",
+      "message": "Path segment \"user_profiles\" in \"/user_profiles/{id}\" is not kebab-case",
+      "location": "paths./user_profiles/{id}",
+      "detail": "Mixed casing/underscores in URLs are inconsistent and error-prone.",
+      "fix": "Use lower kebab-case, e.g. /user-profiles."
+    },
+    {
+      "rule": "path-no-verb",
+      "severity": "warning",
+      "category": "naming",
+      "message": "Path segment \"getUserList\" in \"/getUserList/\" looks like a verb (\"get\")",
+      "location": "paths./getUserList/",
+      "detail": "REST paths should be nouns; the HTTP method is the verb.",
+      "fix": "Model the resource as a noun, e.g. GET /users not /getUsers."
+    },
+    {
+      "rule": "schema-property-description",
+      "severity": "info",
+      "category": "schemas",
+      "message": "Schema \"Order\" has 2 undocumented properties",
+      "location": "components.schemas.Order",
+      "detail": "Missing descriptions: id, total",
+      "fix": "Add a `description` to each property — it powers docs and SDKs."
+    },
+    {
+      "rule": "no-security-scheme",
+      "severity": "warning",
+      "category": "security",
+      "message": "No security schemes defined",
+      "location": "components.securitySchemes",
+      "detail": "Most APIs need authentication; an undocumented one is a red flag.",
+      "fix": "Define at least one scheme (e.g. bearer/JWT, API key, OAuth2)."
+    },
+    {
+      "rule": "operation-no-security",
+      "severity": "info",
+      "category": "security",
+      "message": "Operation GET /getUserList/ declares no security",
+      "location": "paths./getUserList/.get.security",
+      "detail": "No global `security` is set either, so this endpoint is open.",
+      "fix": "Add a `security` requirement, or set a global default."
+    },
+    {
+      "rule": "operation-no-security",
+      "severity": "info",
+      "category": "security",
+      "message": "Operation GET /user_profiles/{id} declares no security",
+      "location": "paths./user_profiles/{id}.get.security",
+      "detail": "No global `security` is set either, so this endpoint is open.",
+      "fix": "Add a `security` requirement, or set a global default."
+    },
+    {
+      "rule": "operation-no-security",
+      "severity": "info",
+      "category": "security",
+      "message": "Operation POST /user_profiles/{id} declares no security",
+      "location": "paths./user_profiles/{id}.post.security",
+      "detail": "No global `security` is set either, so this endpoint is open.",
+      "fix": "Add a `security` requirement, or set a global default."
+    },
+    {
+      "rule": "operation-no-security",
+      "severity": "info",
+      "category": "security",
+      "message": "Operation DELETE /orders/{orderId} declares no security",
+      "location": "paths./orders/{orderId}.delete.security",
+      "detail": "No global `security` is set either, so this endpoint is open.",
+      "fix": "Add a `security` requirement, or set a global default."
+    }
+  ]
+}

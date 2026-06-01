@@ -1,0 +1,13 @@
+{
+  "requireSecurity": true,
+  "requireTags": true,
+  "operationIdStyle": "camelCase",
+  "minScore": 80,
+  "disableCategories": [],
+  "disableRules": [],
+  "ruleSeverity": {},
+  "categoryWeights": {
+    "structure": 1.4,
+    "responses": 1.2
+  }
+}

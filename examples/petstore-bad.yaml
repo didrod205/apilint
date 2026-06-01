@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Messy API
+paths:
+  /getUserList/:
+    get:
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MissingSchema"
+  /user_profiles/{id}:
+    get:
+      operationId: FetchProfile
+      responses:
+        "200":
+          description: ok
+    post:
+      operationId: FetchProfile
+      summary: Create profile
+      responses:
+        "500":
+          description: error
+  /orders/{orderId}:
+    delete:
+      operationId: deleteOrder
+      summary: Delete an order
+      responses:
+        "204":
+          description: deleted
+components:
+  schemas:
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        total:
+          type: number

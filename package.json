@@ -1,0 +1,73 @@
+{
+  "name": "@didrod2539/apilint",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Lint OpenAPI (Swagger) 3.x specs for quality & consistency: broken $refs, missing responses/descriptions/examples, duplicate operationIds, REST naming, undeclared path params, security gaps. Deterministic CLI, JSON/Markdown reports, zero-config, no network.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "bin": {
+    "apilint": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "example": "node dist/cli.js scan examples/petstore-bad.yaml",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "openapi",
+    "swagger",
+    "api-linter",
+    "openapi-validator",
+    "rest-api",
+    "api-design",
+    "spectral-alternative",
+    "openapi-lint",
+    "swagger-lint",
+    "api-quality",
+    "oas",
+    "json-schema",
+    "cli",
+    "typescript"
+  ],
+  "author": "didrod205 (https://github.com/didrod205)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/didrod205/apilint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/didrod205/apilint/issues"
+  },
+  "homepage": "https://github.com/didrod205/apilint#readme",
+  "dependencies": {
+    "cac": "^6.7.14",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
